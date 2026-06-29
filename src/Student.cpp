@@ -1,4 +1,5 @@
 #include "../include/Student.h"
+#include "../include/Colors.h"
 #include <sstream>
 #include <iomanip>
 
@@ -24,9 +25,11 @@ void Student::setGpa(double gpa) { this->gpa = gpa; }
 
 // Utility methods
 void Student::display() const {
-    std::cout << "ID: " << id << " | Name: " << name 
-              << " | Age: " << age << " | Dept: " << department 
-              << " | GPA: " << std::fixed << std::setprecision(2) << gpa << std::endl;
+    std::cout << Color::BOLD << Color::YELLOW << "ID: " << Color::RESET << id << " | "
+              << Color::BOLD << Color::YELLOW << "Name: " << Color::RESET << name << " | "
+              << Color::BOLD << Color::YELLOW << "Age: " << Color::RESET << age << " | "
+              << Color::BOLD << Color::YELLOW << "Dept: " << Color::RESET << department << " | "
+              << Color::BOLD << Color::YELLOW << "GPA: " << Color::RESET << std::fixed << std::setprecision(2) << gpa << std::endl;
 }
 
 std::string Student::toFileString() const {

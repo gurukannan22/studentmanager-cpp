@@ -1,19 +1,20 @@
 #include "../include/StudentManager.h"
+#include "../include/Colors.h"
 #include <iostream>
 #include <limits>
 
 void displayMenu() {
-    std::cout << "\n=================================\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "=================================\n";
     std::cout << "      Student Management App     \n";
-    std::cout << "=================================\n";
-    std::cout << "1. Add Student\n";
+    std::cout << "=================================" << Color::RESET << "\n";
+    std::cout << Color::YELLOW << "1. Add Student\n";
     std::cout << "2. View All Students\n";
     std::cout << "3. Search Student\n";
     std::cout << "4. Update Student\n";
     std::cout << "5. Delete Student\n";
-    std::cout << "6. Exit\n";
-    std::cout << "=================================\n";
-    std::cout << "Enter your choice: ";
+    std::cout << "6. Exit\n" << Color::RESET;
+    std::cout << Color::CYAN << "=================================\n" << Color::RESET;
+    std::cout << Color::BOLD << "Enter your choice: " << Color::RESET;
 }
 
 int main() {
@@ -27,7 +28,7 @@ int main() {
         if (std::cin.fail()) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            std::cout << "Invalid input. Please enter a number.\n";
+            std::cout << Color::RED << "Invalid input. Please enter a number.\n" << Color::RESET;
             continue;
         }
 
@@ -48,10 +49,10 @@ int main() {
                 manager.deleteStudent();
                 break;
             case 6:
-                std::cout << "Exiting application. Goodbye!\n";
+                std::cout << Color::GREEN << "Exiting application. Goodbye!\n" << Color::RESET;
                 break;
             default:
-                std::cout << "Invalid choice. Please try again.\n";
+                std::cout << Color::RED << "Invalid choice. Please try again.\n" << Color::RESET;
         }
     }
 

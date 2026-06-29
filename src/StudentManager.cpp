@@ -1,4 +1,5 @@
 #include "../include/StudentManager.h"
+#include "../include/Colors.h"
 #include <iostream>
 #include <fstream>
 #include <limits>
@@ -26,12 +27,12 @@ void StudentManager::addStudent() {
     std::string name, department;
     double gpa;
 
-    std::cout << "\n--- Add New Student ---\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "--- Add New Student ---\n" << Color::RESET;
     std::cout << "Enter ID: ";
     std::cin >> id;
     
     if (findStudentIndex(id) != -1) {
-        std::cout << "Error: Student with ID " << id << " already exists!\n";
+        std::cout << Color::RED << "Error: Student with ID " << id << " already exists!\n" << Color::RESET;
         return;
     }
 
@@ -52,14 +53,14 @@ void StudentManager::addStudent() {
     std::cin >> gpa;
 
     students.emplace_back(id, name, age, department, gpa);
-    std::cout << "Student added successfully!\n";
+    std::cout << Color::GREEN << "Student added successfully!\n" << Color::RESET;
     saveToFile(); // Save immediately
 }
 
 void StudentManager::viewAllStudents() const {
-    std::cout << "\n--- All Students ---\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "--- All Students ---\n" << Color::RESET;
     if (students.empty()) {
-        std::cout << "No students found.\n";
+        std::cout << Color::YELLOW << "No students found.\n" << Color::RESET;
         return;
     }
 
@@ -70,32 +71,32 @@ void StudentManager::viewAllStudents() const {
 
 void StudentManager::searchStudent() const {
     int id;
-    std::cout << "\n--- Search Student ---\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "--- Search Student ---\n" << Color::RESET;
     std::cout << "Enter ID to search: ";
     std::cin >> id;
 
     int index = findStudentIndex(id);
     if (index != -1) {
-        std::cout << "Student Found:\n";
+        std::cout << Color::GREEN << "Student Found:\n" << Color::RESET;
         students[index].display();
     } else {
-        std::cout << "Student not found!\n";
+        std::cout << Color::RED << "Student not found!\n" << Color::RESET;
     }
 }
 
 void StudentManager::updateStudent() {
     int id;
-    std::cout << "\n--- Update Student ---\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "--- Update Student ---\n" << Color::RESET;
     std::cout << "Enter ID of student to update: ";
     std::cin >> id;
 
     int index = findStudentIndex(id);
     if (index == -1) {
-        std::cout << "Student not found!\n";
+        std::cout << Color::RED << "Student not found!\n" << Color::RESET;
         return;
     }
 
-    std::cout << "Current Details:\n";
+    std::cout << Color::BLUE << "Current Details:\n" << Color::RESET;
     students[index].display();
 
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -123,23 +124,23 @@ void StudentManager::updateStudent() {
     students[index].setDepartment(department);
     students[index].setGpa(gpa);
 
-    std::cout << "Student updated successfully!\n";
+    std::cout << Color::GREEN << "Student updated successfully!\n" << Color::RESET;
     saveToFile();
 }
 
 void StudentManager::deleteStudent() {
     int id;
-    std::cout << "\n--- Delete Student ---\n";
+    std::cout << "\n" << Color::CYAN << Color::BOLD << "--- Delete Student ---\n" << Color::RESET;
     std::cout << "Enter ID of student to delete: ";
     std::cin >> id;
 
     int index = findStudentIndex(id);
     if (index != -1) {
         students.erase(students.begin() + index);
-        std::cout << "Student deleted successfully!\n";
+        std::cout << Color::GREEN << "Student deleted successfully!\n" << Color::RESET;
         saveToFile();
     } else {
-        std::cout << "Student not found!\n";
+        std::cout << Color::RED << "Student not found!\n" << Color::RESET;
     }
 }
 
@@ -157,7 +158,7 @@ void StudentManager::loadFromFile() {
             try {
                 students.push_back(Student::fromFileString(line));
             } catch (...) {
-                std::cerr << "Error parsing a line from the data file.\n";
+                std::cerr << Color::RED << "Error parsing a line from the data file.\n" << Color::RESET;
             }
         }
     }
@@ -167,7 +168,7 @@ void StudentManager::loadFromFile() {
 void StudentManager::saveToFile() const {
     std::ofstream file(dataFile);
     if (!file.is_open()) {
-        std::cerr << "Error: Could not open file for writing!\n";
+        std::cerr << Color::RED << "Error: Could not open file for writing!\n" << Color::RESET;
         return;
     }
 
